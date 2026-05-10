@@ -1,0 +1,16 @@
+----2026.5.1-----
+
+1. delete app/ page.js 
+   because: page.jsx and page.js have same load.
+
+2. npx update-browserslist-db@latest
+   fix runing err
+
+///all running errs///
+
+
+Second working ---Upgrading interface...
+
+1. updated app/page.jsx
+
+2. insert new file: components/ imageCarousel.jsx 

@@ -1,0 +1,241 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 172 67% 45%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+ 
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 172 67% 45%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.5% 48%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* ========== PROFESSIONAL ADDITIONS ========== */
+
+/* 1. Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 2. Custom scrollbar (modern, subtle) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #0d9488;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0f766e;
+}
+
+/* 3. Fade-up animation for sections */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fadeUp 0.7s ease-out forwards;
+  opacity: 0;
+}
+
+/* 4. Staggered children animation (for cards) */
+.fade-up-stagger > * {
+  opacity: 0;
+  animation: fadeUp 0.5s ease-out forwards;
+}
+.fade-up-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.fade-up-stagger > *:nth-child(2) { animation-delay: 0.1s; }
+.fade-up-stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.fade-up-stagger > *:nth-child(4) { animation-delay: 0.2s; }
+.fade-up-stagger > *:nth-child(5) { animation-delay: 0.25s; }
+.fade-up-stagger > *:nth-child(6) { animation-delay: 0.3s; }
+
+/* 5. Card hover effect (glassmorphism + lift) */
+.card-hover {
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.15);
+  border-color: rgba(13, 148, 136, 0.3);
+}
+
+/* 6. Skeleton loading animation (for symptom checker) */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* 7. Better focus outlines for accessibility */
+*:focus-visible {
+  outline: 2px solid #0d9488;
+  outline-offset: 2px;
+}
+
+/* 8. Typography refinements */
+h1, h2, h3, h4 {
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+p {
+  line-height: 1.6;
+  color: #4b5563;
+}
+.dark p {
+  color: #d1d5db;
+}
+
+/* 9. Custom button enhancements (keep your existing but add transitions) */
+.btn {
+  @apply inline-flex items-center justify-center px-4 py-3 border border-transparent text-base font-medium rounded-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary;
+}
+.btn-primary {
+  @apply text-white bg-gradient-to-r from-blue-600 to-teal-500 hover:from-blue-700 hover:to-teal-600 shadow-sm focus:ring-blue-500;
+}
+.btn-outline {
+  @apply bg-white text-blue-600 border-gray-300 hover:bg-gray-50 dark:bg-gray-800 dark:text-blue-400 dark:border-gray-700 dark:hover:bg-gray-700 focus:ring-blue-500;
+}
+.btn-primary:active,
+.btn-outline:active {
+  transform: scale(0.98);
+}
+
+/* 10. Trust badge styling (small, subtle) */
+.trust-badge {
+  @apply inline-flex items-center gap-1.5 text-xs font-medium text-gray-600 bg-gray-100 px-3 py-1.5 rounded-full dark:bg-gray-800 dark:text-gray-300;
+}
+
+/* 11. Responsive adjustments */
+@media (max-width: 768px) {
+  .fade-up {
+    animation-duration: 0.5s;
+  }
+  .card-hover:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* ===== PROFESSIONAL MEDICAL BACKGROUNDS ===== */
+
+/* Main content gradient – smooth transition from hero to white */
+.content-gradient {
+  background: linear-gradient(
+    180deg,
+    rgba(248, 250, 255, 0.95) 0%,
+    #ffffff 15%,
+    #ffffff 100%
+  );
+  position: relative;
+  z-index: 1;
+}
+
+/* Subtle medical pattern (abstract cross/dot motif) */
+.medical-pattern {
+  background-color: #ffffff;
+  background-image: radial-gradient(
+      circle at 20% 30%,
+      rgba(13, 148, 136, 0.03) 1.5px,
+      transparent 1.5px
+    ),
+    radial-gradient(
+      circle at 80% 70%,
+      rgba(59, 130, 246, 0.02) 1px,
+      transparent 1px
+    );
+  background-size: 32px 32px, 40px 40px;
+  background-position: 0 0, 16px 16px;
+}
+
+/* Optional: Grid overlay for a more "tech/medical" feel */
+.grid-overlay {
+  background-image: 
+    linear-gradient(to right, rgba(13, 148, 136, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 148, 136, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Section divider – soft wave or line (optional) */
+.section-divider {
+  position: relative;
+  margin-top: -2rem;
+  padding-top: 2rem;
+}
+.section-divider::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 80%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #0d9488, #3b82f6, transparent);
+  opacity: 0.3;
+}
