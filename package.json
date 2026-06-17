@@ -8,7 +8,14 @@
     "dev": "concurrently \"node auth/server.js\" \"next dev\"",
     "build": "concurrently \"node auth/server.js\" \"next build\"",
     "start": "concurrently \"node auth/server.js\" \"next start\"",
-    "lint": "next"
+    "lint": "next",
+    "test": "jest"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/auth/tests/**/*.test.js"
+    ]
   },
   "keywords": [],
   "author": "",
@@ -45,5 +52,9 @@
     "react-hot-toast": "^2.5.2",
     "react-icons": "^4.12.0",
     "tailwindcss": "^3.3.0"
+  },
+  "devDependencies": {
+    "jest": "^30.4.2",
+    "supertest": "^7.2.2"
   }
 }

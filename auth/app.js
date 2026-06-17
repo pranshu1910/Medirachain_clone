@@ -8,6 +8,8 @@ const orderRouter = require("./routes/orderRoute");
 const paymentRouter = require("./routes/paymentRoute");
 const productRouter = require("./routes/productRoute");
 const userRouter = require("./routes/userRoute");
+const noteRouter = require("./routes/noteRoute");
+const errorMiddleware = require("./middlewares/helpers/httpErrorHandler");
 
 const app = express();
 
@@ -25,6 +27,10 @@ app.use('/api/order', orderRouter);
 app.use('/api/payment', paymentRouter);
 app.use('/api/product', productRouter);
 app.use('/api/user', userRouter);
+app.use('/api/note', noteRouter);
+
+// TODO: Can be extended to all routes by using ErrorHandler
+app.use(errorMiddleware);
 
 // deployment
 __dirname = path.resolve();
